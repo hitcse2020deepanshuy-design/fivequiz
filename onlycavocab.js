@@ -1,9 +1,8 @@
-const CUTOFF = 30; // overall cut-off only for Vocab + CA (20 + 20 = 40)
+const CUTOFF = 30; // Overall cut-off for Vocab + CA (out of 40)
 
 const SECTIONAL_CUTOFF = {
   vocab: 15,
   ca: 15
-  // desc, banking, computer excluded
 };
 
 const USERS = {
@@ -48,11 +47,13 @@ function login() {
     err.textContent = "Please fill all fields.";
     return;
   }
+
   if (captchaInput !== CURRENT_CAPTCHA) {
     err.textContent = "Invalid CAPTCHA.";
     CURRENT_CAPTCHA = genCaptcha();
     return;
   }
+
   if (!USERS[roll] || USERS[roll].password !== password || USERS[roll].dob !== dob) {
     err.textContent = "Invalid credentials.";
     CURRENT_CAPTCHA = genCaptcha();
@@ -72,9 +73,12 @@ function login() {
   document.getElementById("name").textContent = u.name;
   document.getElementById("rollShow").textContent = roll;
 
-  // ⭐ Star mark only for Vocab & CA
-  document.getElementById("vocab").textContent = `${u.vocab.scored}/${u.vocab.total}${vocabClear ? "" : " *"}`;
-  document.getElementById("ca").textContent = `${u.ca.scored}/${u.ca.total}${caClear ? "" : " *"}`;
+  // ⭐ Star mark failed sections
+  document.getElementById("vocab").textContent =
+    `${u.vocab.scored}/${u.vocab.total}${vocabClear ? "" : " *"}`;
+
+  document.getElementById("ca").textContent =
+    `${u.ca.scored}/${u.ca.total}${caClear ? "" : " *"}`;
 
   document.getElementById("total").textContent = `${totalObtained} / 40`;
   document.getElementById("cutoff").textContent = CUTOFF;
