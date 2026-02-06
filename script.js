@@ -1,4 +1,4 @@
-const CUTOFF = 60;
+/*const CUTOFF = 60;
 
 const SECTIONAL_CUTOFF = {
   vocab: 15,
@@ -139,3 +139,4 @@ function logout() {
   CURRENT_CAPTCHA = genCaptcha();
 }
 
+*/
